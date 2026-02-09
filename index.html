@@ -790,53 +790,28 @@
         return showAlert("You have reached your daily task limit.");
       }
 
-      // Handle New Tasks with Timers
+      // 1. WATCH SHORT AD - NEW DIRECT LINK
+      if (taskType === 'interstitial') {
+        startTimerTask(15, 50, 'watchAd', 'https://www.effectivegatecpm.com/z4hi4mgf4s?key=4be564e20826892da83fe77097d8746d');
+        return;
+      }
+
+      // 2. PLAY MINI APP - NEW LINK
+      if (taskType === 'miniApp') {
+        startTimerTask(45, 100, 'miniApp', 'https://otieu.com/4/10587810');
+        return;
+      }
+
+      // 3. DAILY TASK CLICK
       if (taskType === 'dailyClick') {
-        // Daily Task Click: 30 seconds wait, Reward 50
-        // UPDATED LINK
         startTimerTask(30, 50, 'dailyClick', 'https://otieu.com/4/10585442');
         return;
       }
 
+      // 4. WEBSITE VISIT
       if (taskType === 'websiteVisit') {
-        // Website Visit: 20 seconds wait, Reward 50
-        // UPDATED LINK
         startTimerTask(20, 50, 'websiteVisit', 'https://newserisbd.blogspot.com');
         return;
-      }
-
-      // Existing Ad Tasks
-      // UPDATED SDK CHECK
-      if (typeof window.show_10585413 !== 'function') {
-        return showAlert("Ad service is currently unavailable. Please try again later.");
-      }
-
-      showLoader(true);
-      try {
-        let adPromise;
-        switch (taskType) {
-          // UPDATED SDK CALLS
-          case 'interstitial': adPromise = window.show_10585413(); break;
-          case 'miniApp': adPromise = window.show_10585413(); break;
-          default: return;
-        }
-
-        await adPromise;
-        const newCount = (userData.dailyAdCount || 0) + 1;
-        await updateDoc(userRef, { dailyAdCount: newCount });
-        userData.dailyAdCount = newCount;
-
-        let rewardAmount = 50;
-        if (taskType === 'miniApp') rewardAmount = 100;
-
-        await updateBalance(rewardAmount);
-        showAlert(`Congratulations! You have won ${rewardAmount} coins.`);
-        updateAdsLeftCount();
-      } catch (e) {
-        console.error("Ad error:", e);
-        showAlert('Could not show ad. Please try again later.');
-      } finally {
-        showLoader(false);
       }
     };
 
